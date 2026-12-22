@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>JunitXml.TestLogger.GitFlic</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>EXAMS</Authors>
+    <Description>VSTest JUnit XML logger that emits a single "testsuite" root element for GitFlic CI. Thin wrapper over JunitXml.TestLogger.</Description>
+    <PackageTags>junit;testlogger;vstest;gitflic</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>docs/README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/nester-a/JunitXml.TestLogger.GitFlic</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nester-a/JunitXml.TestLogger.GitFlic.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <AssemblyName>JunitXml.TestLogger.GitFlic.TestLogger</AssemblyName>
+    <RootNamespace>JunitXml.TestLogger.GitFlic</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JunitXml.TestLogger" Version="8.0.0" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive" />
+    <PackageReference Include="Microsoft.TestPlatform.ObjectModel" Version="15.5.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualStudio.TestPlatform.Extension.JUnit.Xml.TestLogger">
+      <HintPath>$(PkgJunitXml_TestLogger)\build\_common\Microsoft.VisualStudio.TestPlatform.Extension.JUnit.Xml.TestLogger.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Spekt.TestLogger">
+      <HintPath>$(PkgJunitXml_TestLogger)\build\_common\Spekt.TestLogger.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="buildTransitive/JunitXml.TestLogger.GitFlic.props" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="$(OutputPath)JunitXml.TestLogger.GitFlic.TestLogger.dll" Pack="true" PackagePath="buildTransitive/_common/" />
+    <None Include="$(OutputPath)Microsoft.VisualStudio.TestPlatform.Extension.JUnit.Xml.TestLogger.dll" Pack="true" PackagePath="buildTransitive/_common/" />
+    <None Include="$(OutputPath)Spekt.TestLogger.dll" Pack="true" PackagePath="buildTransitive/_common/" />
+    <None Include="README.md" Pack="true" PackagePath="docs/" />
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Condition="'$(IsTestingPlatformApplication)' != 'true'">
+    <Content Include="$(MSBuildThisFileDirectory)_common/JunitXml.TestLogger.GitFlic.TestLogger.dll">
+      <Link>JunitXml.TestLogger.GitFlic.TestLogger.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>False</Visible>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)_common/Microsoft.VisualStudio.TestPlatform.Extension.JUnit.Xml.TestLogger.dll">
+      <Link>Microsoft.VisualStudio.TestPlatform.Extension.JUnit.Xml.TestLogger.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>False</Visible>
+    </Content>
+    <Content Include="$(MSBuildThisFileDirectory)_common/Spekt.TestLogger.dll">
+      <Link>Spekt.TestLogger.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>False</Visible>
+    </Content>
+  </ItemGroup>
+</Project>
